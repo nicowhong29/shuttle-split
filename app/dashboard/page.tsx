@@ -12,6 +12,7 @@ import Details, { type DetailsProps } from "@/app/_components/Details";
 import { hexclaveServerApp } from "@/app/hexclave/server";
 import { sql } from "@/app/lib/db";
 import { redirect } from "next/navigation";
+import Pagination from "@/app/_components/Pagination";
 
 const sessionSortOptions = [
   "recent",
@@ -37,9 +38,17 @@ export default async function Dashboard({
     redirect("/");
   }
 
-  const sortParam = (await searchParams).sort;
+  const params = await searchParams;
+  const sortParam = params.sort;
   const requestedSort = typeof sortParam === "string" ? sortParam : undefined;
   const sort = isSessionSort(requestedSort) ? requestedSort : "recent";
+  const pageParam = params.page;
+  const requestedPage =
+    typeof pageParam === "string" ? Number(pageParam) : Number.NaN;
+  const parsedPage =
+    Number.isSafeInteger(requestedPage) && requestedPage > 0
+      ? requestedPage
+      : 1;
 
   const [sessions, upcomingSummaryRows] = await Promise.all([
     sql`
@@ -165,28 +174,35 @@ export default async function Dashboard({
   ];
 
   const sessionCards: DetailsProps[] = sessions.map((session) => {
-      const totalPlayers = Number(session.total_players);
-      const totalCost = Number(session.total_cost);
+    const totalPlayers = Number(session.total_players);
+    const totalCost = Number(session.total_cost);
 
-      return {
-        id: session.id,
-        courtNumber: String(session.court_number),
-        venue: session.venue_name,
-        date: session.session_date,
-        time: session.court_time,
-        duration: String(session.court_duration),
-        courtPrice: `RM ${Number(session.court_cost).toFixed(2)}`,
-        shuttlePrice: `RM ${Number(session.shuttle_cost).toFixed(2)}`,
-        totalPrice: `RM ${totalCost.toFixed(2)}`,
-        individualPrice: `RM ${
-          totalPlayers > 0 ? (totalCost / totalPlayers).toFixed(2) : "0.00"
-        }`,
-        playersPaid: String(session.players_paid),
-        totalPlayers: String(totalPlayers),
-        numberOfShuttles: String(session.shuttles_used),
-        typeOfShuttles: session.shuttle_type,
-      };
-    });
+    return {
+      id: session.id,
+      courtNumber: String(session.court_number),
+      venue: session.venue_name,
+      date: session.session_date,
+      time: session.court_time,
+      duration: String(session.court_duration),
+      courtPrice: `RM ${Number(session.court_cost).toFixed(2)}`,
+      shuttlePrice: `RM ${Number(session.shuttle_cost).toFixed(2)}`,
+      totalPrice: `RM ${totalCost.toFixed(2)}`,
+      individualPrice: `RM ${
+        totalPlayers > 0 ? (totalCost / totalPlayers).toFixed(2) : "0.00"
+      }`,
+      playersPaid: String(session.players_paid),
+      totalPlayers: String(totalPlayers),
+      numberOfShuttles: String(session.shuttles_used),
+      typeOfShuttles: session.shuttle_type,
+    };
+  });
+  const sessionsPerPage = 4;
+  const totalPages = Math.ceil(sessionCards.length / sessionsPerPage);
+  const activePage = Math.min(parsedPage, totalPages || 1);
+  const visibleSessionCards = sessionCards.slice(
+    (activePage - 1) * sessionsPerPage,
+    activePage * sessionsPerPage,
+  );
   const venues = Array.from(
     new Set(sessions.map((session) => session.venue_name)),
   ).sort((first, second) => first.localeCompare(second));
@@ -219,8 +235,15 @@ export default async function Dashboard({
           No sessions available
         </div>
       ) : (
-        sessionCards.map((session) => <Details key={session.id} {...session} />)
+        visibleSessionCards.map((session) => (
+          <Details key={session.id} {...session} />
+        ))
       )}
+      <Pagination
+        activePage={activePage}
+        totalPages={totalPages}
+        sort={sort}
+      />
     </section>
   );
 }
