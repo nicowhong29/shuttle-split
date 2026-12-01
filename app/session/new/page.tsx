@@ -82,6 +82,7 @@ export default function AddSession() {
   };
   const players =
     guestPlayers.length === 0 ? [hostPlayer] : [hostPlayer, ...guestPlayers];
+  const canSubmit = players.length >= 2;
 
   const [venue, setVenue] = useState("");
   const [duration, setDuration] = useState("1");
@@ -164,6 +165,11 @@ export default function AddSession() {
 
     setSubmissionError(null);
     setSavedSessionId(null);
+    if (!canSubmit) {
+      setSubmissionError("Add at least one guest player to create a session.");
+      return;
+    }
+
     if (tubePrice == null || !Number.isFinite(tubePrice)) {
       setSubmissionError("Enter a valid tube price.");
       return;
@@ -506,6 +512,11 @@ export default function AddSession() {
                 <UserPlus className="mr-2" />
                 <span className="font-bold">Add Guest Player</span>
               </button>
+              {!canSubmit && (
+                <p className="mt-2 text-sm text-amber-700">
+                  Add at least one guest player to create a session.
+                </p>
+              )}
             </div>
           </form>
           <div className="md:col-span-1">
@@ -515,6 +526,7 @@ export default function AddSession() {
               shuttles={shuttlesUsed}
               eachShuttlePrice={shuttlePrice}
               numberOfPlayers={badmintonPlayers}
+              canSubmit={canSubmit}
               isSubmitting={isSubmitting}
               isSaved={savedSessionId !== null}
             />

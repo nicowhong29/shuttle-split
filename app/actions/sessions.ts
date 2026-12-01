@@ -75,6 +75,10 @@ export async function createSession(
     return { error: "The session details are invalid." };
   }
 
+  if (input.guests.length < 1) {
+    return { error: "Add at least one guest player to create a session." };
+  }
+
   const venueName = input.venue.trim();
   const shuttleType = input.shuttleType.trim();
   const hostName = user.displayName?.trim() || "Host";

@@ -93,12 +93,21 @@ export default function Details({
                 <span>/ ea</span>
               </div>
             </div>
-            <div className="rounded-full py-1 px-2 bg-pale-light text-sm flex items-center">
-              <span className="text-red-800 font-bold flex items-center">
-                <Dot />
-                {playersPaid}/{totalPlayers} Paid
-              </span>
-            </div>
+            {playersPaid == totalPlayers ? (
+              <div className="rounded-full py-1 px-2 bg-pale-light text-sm flex items-center">
+                <span className="text-red-800 font-bold flex items-center">
+                  <Dot />
+                  {playersPaid}/{totalPlayers} Paid
+                </span>
+              </div>
+            ) : (
+              <div className="rounded-full py-1 px-2 bg-pale-light text-sm flex items-center">
+                <span className="text-red-800 font-bold flex items-center">
+                  <Dot />
+                  {playersPaid}/{totalPlayers} Paid
+                </span>
+              </div>
+            )}
           </div>
           <Link
             href={`/session/${id}`}
