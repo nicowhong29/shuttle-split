@@ -9,6 +9,7 @@ import { Calculator, ChartPie, Share2 } from "lucide-react";
 import { hexclaveServerApp } from "@/app/hexclave/server";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import Loading from "./loading";
 
 const features: FeaturesProps[] = [
   { icon: Badminton, text: "Court Fee Calculator" },
@@ -50,7 +51,7 @@ export default async function Home() {
   }
   return (
     <>
-      <Suspense>
+      <Suspense fallback={<Loading />}>
         <Header />
       </Suspense>
       <section className="px-6 md:px-0 md:mx-auto pt-10 flex-1 max-w-5xl mb-10">
