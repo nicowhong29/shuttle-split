@@ -53,10 +53,10 @@ export default function Header() {
           href="/"
           className="flex items-center gap-2 font-bold text-slate-900 text-lg"
         >
-          <span className="flex h-8 w-8 items-center justify-center text-white">
+          <span className="flex h-16 w-14 items-center justify-center text-white">
             <Image src={ShuttleIcon} alt="ShuttleIcon" />
           </span>
-          <span className="text-2xl">
+          <span className="text-3xl">
             Shuttle<span className="text-primary-dark">Split</span>
           </span>
         </Link>
