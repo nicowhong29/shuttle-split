@@ -4,6 +4,7 @@ import { useHexclaveApp } from "@hexclave/next";
 import { ArrowRight, AtSign, ChevronRight, LockKeyhole } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { toast } from "sonner";
 
 export default function ForgotPassword() {
   const app = useHexclaveApp();
@@ -21,6 +22,9 @@ export default function ForgotPassword() {
     const result = await app.sendForgotPasswordEmail(email);
     if (result.status === "ok") {
       setStatus("sent");
+      toast.success("Password reset link sent!", {
+        description: `Please check ${email} for your reset instructions.`,
+      });
     } else {
       setStatus("error");
       setErrorMessage(result.error?.message || "Failed to sent reset email");

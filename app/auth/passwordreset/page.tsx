@@ -4,6 +4,7 @@ import { useHexclaveApp } from "@hexclave/next";
 import { ArrowRight, AtSign, Check, Circle, LockKeyhole } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
 
 export default function PasswordReset() {
   const app = useHexclaveApp();
@@ -49,6 +50,7 @@ export default function PasswordReset() {
     try {
       const result = await app.resetPassword({ code, password });
       if (result.status === "ok") {
+        toast.success("Password successfully changed");
         router.push("/auth?tab=login");
       } else {
         setStatus("error");
