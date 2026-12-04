@@ -7,5 +7,7 @@ export const hexclaveClientApp = new HexclaveClientApp({
       type: "hosted",
     },
     afterSignUp: "/dashboard",
+    forgotPassword: "/auth/forgotpassword",
+    passwordReset: "/auth/passwordreset",
   },
 });

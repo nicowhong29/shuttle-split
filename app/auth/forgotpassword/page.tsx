@@ -1,7 +1,42 @@
+"use client";
+
+import { useHexclaveApp } from "@hexclave/next";
 import { ArrowRight, AtSign, ChevronRight, LockKeyhole } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 
-export default function ResetPassword() {
+export default function ForgotPassword() {
+  const app = useHexclaveApp();
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "sent" | "error">(
+    "idle",
+  );
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleSubmit = async (e: React.SubmitEvent) => {
+    e.preventDefault();
+    setStatus("loading");
+    setErrorMessage("");
+
+    const result = await app.sendForgotPasswordEmail(email);
+    if (result.status === "ok") {
+      setStatus("sent");
+    } else {
+      setStatus("error");
+      setErrorMessage(result.error?.message || "Failed to sent reset email");
+    }
+
+    if (status === "sent") {
+      return (
+        <div>
+          <h1>Check your Email</h1>
+          <p>
+            We sent a password reset link to <strong>{email}</strong>.
+          </p>
+        </div>
+      );
+    }
+  };
   return (
     <div className="bg-white rounded-lg drop-shadow p-5 md:w-1/3 w-full h-full">
       <div className="flex justify-center mb-4">
@@ -17,11 +52,11 @@ export default function ResetPassword() {
         court credentials.
       </p>
       <form
-        // onSubmit={handleSubmit}
+        onSubmit={handleSubmit}
         className="flex flex-col gap-4 max-w-sm md:max-w-full mb-6"
       >
         <div className="flex flex-col mb-">
-          <label className="font-semibold text-xs mb-1" htmlFor="username">
+          <label className="font-semibold text-xs mb-1" htmlFor="email">
             Email
           </label>
           <div className="relative flex items-center">
@@ -37,17 +72,22 @@ export default function ResetPassword() {
               autoComplete="email"
               required
               placeholder="Your email address"
-              // value={email}
-              // onChange={(e) => setEmail(e.target.value)}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
             />
           </div>
         </div>
 
+        {status === "error" && <p style={{ color: "red" }}>{errorMessage}</p>}
+
         <button
           className="rounded-lg py-3 bg-primary flex items-center justify-center h-11 w-full cursor-pointer hover:bg-primary-dark"
           type="submit"
+          disabled={status === "loading"}
         >
-          <span className="font-bold mr-2 text-white">Send Reset Link</span>
+          <span className="font-bold mr-2 text-white">
+            {status === "loading" ? "Sending..." : "Send reset link"}
+          </span>
           <ArrowRight color="#ffffff" />
         </button>
       </form>

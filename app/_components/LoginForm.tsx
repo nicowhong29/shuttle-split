@@ -83,7 +83,7 @@ export default function LoginForm({
             Password
           </label>
           <Link
-            href="/auth/resetpassword"
+            href="/auth/forgotpassword"
             className="text-xs font-semibold text-primary-dark hover:underline"
           >
             Forgot password?
