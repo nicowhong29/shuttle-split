@@ -60,8 +60,15 @@ export function DownloadReceiptButton({
         }
       }
 
-      const { Document, Page, Image, StyleSheet, Text, View, pdf } =
-        await import("@react-pdf/renderer");
+      const {
+        Document,
+        Page,
+        StyleSheet,
+        Text,
+        View,
+        pdf,
+        Image: PdfImage,
+      } = await import("@react-pdf/renderer");
 
       const styles = StyleSheet.create({
         page: {
@@ -208,7 +215,10 @@ export function DownloadReceiptButton({
             <View style={styles.header}>
               <View style={styles.logoContainer}>
                 <View>
-                  <Image style={styles.logo} src="/icons/surfing_shuttle.png" />
+                  <PdfImage
+                    style={styles.logo}
+                    src="/icons/surfing_shuttle.png"
+                  />
                 </View>
                 <View>
                   <Text style={styles.brand}>SHUTTLESPLIT</Text>

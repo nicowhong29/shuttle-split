@@ -1,19 +1,22 @@
 import Header from "@/app/_components/Header";
 import Footer from "@/app/_components/Footer";
 import Features, { FeaturesProps } from "@/app/_components/Features";
-import Badminton from "@/public/icons/badminton.png";
-import Whatsapp from "@/public/icons/whatsapp.png";
 import HomeCard from "@/app/_components/HomeCard";
 import Highlights, { HighlightsProps } from "@/app/_components/Highlights";
-import { Calculator, ChartPie, Share2 } from "lucide-react";
+import { Calculator, ChartPie, Share2, Shuttlecock } from "lucide-react";
 import { hexclaveServerApp } from "@/app/hexclave/server";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import Loading from "./loading";
+import ShuttleIcon from "@/public/icons/surfing shuttle logo.svg";
+import Image from "next/image";
 
 const features: FeaturesProps[] = [
-  { icon: Badminton, text: "Court Fee Calculator" },
-  { icon: Whatsapp, text: "WhatsApp Group Settlement" },
+  {
+    icon: <Shuttlecock size={22} />,
+    text: "Court Fee Calculator",
+  },
+  { icon: <Share2 size={22} />, text: "Auto Summary to Share" },
 ];
 
 const highlights: HighlightsProps[] = [
@@ -35,11 +38,11 @@ const highlights: HighlightsProps[] = [
   },
   {
     icon: <Share2 />,
-    title: "One-Click WhatsApp Broadcast",
+    title: "Shareable Match Summary",
     description:
-      "Export formatted break-ups straight to your WhatsApp group with one-tap payment request links.",
-    leftInfo: "Instant breakdown link",
-    rightInfo: "Fast settlement",
+      "Automatically creates an editable message with the session total, each player's share, and the player list—ready to copy and share.",
+    leftInfo: "Editable summary",
+    rightInfo: "Copy & share",
   },
 ];
 
@@ -56,8 +59,13 @@ export default async function Home() {
       </Suspense>
       <section className="px-6 md:px-0 md:mx-auto pt-10 flex-1 max-w-5xl mb-10">
         <div className="flex items-center mb-6 justify-center">
-          <span className="flex h-16 w-16 items-center justify-center rounded-lg bg-emerald-700 text-white mr-2">
-            🏸
+          <span className="flex items-center justify-center mr-2">
+            <Image
+              src={ShuttleIcon}
+              alt="Shuttle Icon"
+              width={80}
+              height={80}
+            />
           </span>
           <h1 className="font-bold text-4xl md:text-5xl">
             Shuttle<span className="text-primary">Split</span>
