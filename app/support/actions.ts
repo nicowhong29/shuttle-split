@@ -12,8 +12,8 @@ export async function sendSupportEmail(formData: FormData) {
   const message = formData.get("message") as string;
 
   await resend.emails.send({
-    from: "Support Form <noreply@shuttlesplit.com>",
-    to: "support@shuttlesplit.com",
+    from: "Support Form <onboarding@resend.dev>",
+    to: "nicowhong@gmail.com",
     replyTo: userEmail,
     subject: `New Support Request from ${userEmail}`,
     text: [
