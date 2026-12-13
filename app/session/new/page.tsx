@@ -396,7 +396,9 @@ export default function AddSession() {
                   type="number"
                   name="duration"
                   autoComplete="duration"
-                  min="1"
+                  inputMode="decimal"
+                  min="0.5"
+                  step="0.5"
                   required
                   placeholder="1"
                   value={duration}

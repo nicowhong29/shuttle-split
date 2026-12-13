@@ -106,6 +106,7 @@ export async function createSession(
     input.courtCost < 0 ||
     !Number.isFinite(input.courtDuration) ||
     input.courtDuration <= 0 ||
+    !Number.isInteger(input.courtDuration * 2) ||
     !shuttleType ||
     !Number.isFinite(input.tubePrice) ||
     input.tubePrice < 0 ||
