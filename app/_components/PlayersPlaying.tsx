@@ -12,6 +12,7 @@ interface PlayersPlayingProps {
   name: string;
   paid: boolean;
   money: string;
+  canEdit?: boolean;
 }
 
 export default function PlayersPlaying({
@@ -21,6 +22,7 @@ export default function PlayersPlaying({
   name,
   paid,
   money,
+  canEdit = true,
 }: PlayersPlayingProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -52,21 +54,34 @@ export default function PlayersPlaying({
           </div>
         </div>
         <div className="flex items-center">
-          <button
-            type="button"
-            className="flex items-center bg-pale-dark rounded-2xl py-1 px-2 disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
-            onClick={handleMarkPaid}
-            disabled={paid || isPending}
-          >
-            {paid ? (
-              <CircleCheck className="mr-1" size={20} />
-            ) : (
-              <Circle size={20} className="mr-1" />
-            )}
-            <span className="font-semibold text-sm">
-              {paid ? "Paid" : isPending ? "Saving..." : "Mark Paid"}
-            </span>
-          </button>
+          {canEdit ? (
+            <button
+              type="button"
+              className="flex items-center bg-pale-dark rounded-2xl py-1 px-2 disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
+              onClick={handleMarkPaid}
+              disabled={paid || isPending}
+            >
+              {paid ? (
+                <CircleCheck className="mr-1" size={20} />
+              ) : (
+                <Circle size={20} className="mr-1" />
+              )}
+              <span className="font-semibold text-sm">
+                {paid ? "Paid" : isPending ? "Saving..." : "Mark Paid"}
+              </span>
+            </button>
+          ) : (
+            <div className="flex items-center bg-pale-dark rounded-2xl py-1 px-2">
+              {paid ? (
+                <CircleCheck className="mr-1" size={20} />
+              ) : (
+                <Circle className="mr-1" size={20} />
+              )}
+              <span className="font-semibold text-sm">
+                {paid ? "Paid" : "Unpaid"}
+              </span>
+            </div>
+          )}
         </div>
       </div>
       {error && (

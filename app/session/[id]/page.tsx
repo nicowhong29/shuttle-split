@@ -2,19 +2,16 @@ import BackButton from "@/app/_components/BackButton";
 import { DownloadReceiptButton } from "@/app/_components/DownloadReceiptButton";
 import PlayersPlaying from "@/app/_components/PlayersPlaying";
 import Whatsapp from "@/app/_components/Whatsapp";
-import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   Banknote,
   CirclePile,
   ClockFading,
   Dot,
-  Link,
   UserRoundGroup,
 } from "lucide-react";
 import { hexclaveServerApp } from "@/app/hexclave/server";
 import { sql } from "@/app/lib/db";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 
 export default async function Page({
   params,
@@ -23,10 +20,6 @@ export default async function Page({
 }) {
   const { id } = await params;
   const user = await hexclaveServerApp.getUser();
-
-  if (!user) {
-    redirect("/");
-  }
 
   if (
     !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)
@@ -45,6 +38,7 @@ export default async function Page({
       shuttles_used,
       shuttle_cost,
       total_cost,
+      organizer_id,
       (
         SELECT COUNT(*)::integer
         FROM session_participants
@@ -52,7 +46,6 @@ export default async function Page({
       ) AS total_players
     FROM sessions
     WHERE id = ${id}
-      AND organizer_id = ${user.id}
     LIMIT 1
   `;
   const session = sessions[0];
@@ -85,6 +78,8 @@ export default async function Page({
 
   const totalPlayers = Number(session.total_players);
   const totalCost = Number(session.total_cost);
+  const paidPlayers = players.filter((player) => player.paid).length;
+  const canEdit = user?.id === session.organizer_id;
   const splitCharge =
     totalPlayers > 0 ? (totalCost / totalPlayers).toFixed(2) : "0.00";
   const receiptData = {
@@ -107,7 +102,10 @@ export default async function Page({
 
   return (
     <section className="md:mx-auto flex-1 max-w-full md:max-w-4/5 mb-6">
-      <BackButton title="Back to Dashboard" link="/dashboard" />
+      <BackButton
+        title={canEdit ? "Back to Dashboard" : "Back to Home"}
+        link={canEdit ? "/dashboard" : "/"}
+      />
       <div className="flex items-center justify-between mb-2">
         <div className="flex flex-col mb-2 text-center">
           <h1 className="text-2xl md:text-4xl font-bold mb-1 text-left">
@@ -182,7 +180,9 @@ export default async function Page({
             </div>
             <div className="flex items-center bg-amber-200 rounded-2xl text-sm pr-2">
               <Dot className="mr-1" />
-              <span className="font-bold">2 of 4 Paid</span>
+              <span className="font-bold">
+                {paidPlayers} of {totalPlayers} Paid
+              </span>
             </div>
           </div>
           {players.map((player) => (
@@ -191,6 +191,7 @@ export default async function Page({
               {...player}
               participantId={player.id}
               sessionId={session.id}
+              canEdit={canEdit}
             />
           ))}
         </div>
