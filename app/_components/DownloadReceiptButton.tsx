@@ -261,7 +261,7 @@ export function DownloadReceiptButton({
               </Text>
             </View>
 
-            <Text style={styles.sectionTitle}>PLAYER PAYMENT STATUS</Text>
+            <Text style={styles.sectionTitle}>PLAYER PAYMENT SHARE</Text>
             <View style={styles.playersHeading}>
               <Text style={styles.playerName}>PLAYER</Text>
               <Text style={styles.playerAmount}>SHARE</Text>
