@@ -178,10 +178,17 @@ export default async function Page({
                 Payment Status
               </span>
             </div>
-            <div className="flex items-center bg-amber-200 rounded-2xl text-sm pr-2">
-              <Dot className="mr-1" />
+            <div
+              className={`flex items-center justify-center rounded-2xl text-sm px-4 ${paidPlayers === totalPlayers ? "bg-primary text-white" : "bg-amber-200"}`}
+            >
               <span className="font-bold">
-                {paidPlayers} of {totalPlayers} Paid
+                {paidPlayers === totalPlayers ? (
+                  <>All Paid!</>
+                ) : (
+                  <>
+                    {paidPlayers} of {totalPlayers} Paid
+                  </>
+                )}
               </span>
             </div>
           </div>

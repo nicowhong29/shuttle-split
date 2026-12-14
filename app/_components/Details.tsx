@@ -1,4 +1,4 @@
-import { Dot } from "lucide-react";
+import { CircleCheck, Dot } from "lucide-react";
 import Link from "next/link";
 
 export interface DetailsProps {
@@ -94,10 +94,10 @@ export default function Details({
               </div>
             </div>
             {playersPaid == totalPlayers ? (
-              <div className="rounded-full py-1 px-2 bg-pale-light text-sm flex items-center">
-                <span className="text-red-800 font-bold flex items-center">
-                  <Dot />
-                  {playersPaid}/{totalPlayers} Paid
+              <div className="rounded-full py-1 px-2 bg-primary-light text-sm flex items-center">
+                <span className="text-primary font-bold flex items-center">
+                  <CircleCheck />
+                  {playersPaid}/{totalPlayers} Settled
                 </span>
               </div>
             ) : (
