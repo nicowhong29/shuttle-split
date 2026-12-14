@@ -57,7 +57,7 @@ export default function PlayersPlaying({
           {canEdit ? (
             <button
               type="button"
-              className="flex items-center bg-pale-dark rounded-2xl py-1 px-2 disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
+              className="flex items-center bg-pale-dark rounded-2xl py-1 px-2 transition-colors enabled:hover:bg-pale-light disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
               onClick={handleMarkPaid}
               disabled={paid || isPending}
             >
