@@ -96,7 +96,7 @@ export default function Details({
             {playersPaid == totalPlayers ? (
               <div className="rounded-full py-1 px-2 bg-primary-light text-sm flex items-center">
                 <span className="text-primary font-bold flex items-center">
-                  <CircleCheck />
+                  <CircleCheck size={20} className="mr-2" />
                   {playersPaid}/{totalPlayers} Settled
                 </span>
               </div>
