@@ -7,6 +7,7 @@ interface PriceSplitProps {
   eachShuttlePrice: number;
   numberOfPlayers: number;
   canSubmit: boolean;
+  mode?: "create" | "edit";
   isSubmitting?: boolean;
   isSaved?: boolean;
 }
@@ -18,11 +19,13 @@ export default function PriceSplit({
   eachShuttlePrice,
   numberOfPlayers,
   canSubmit,
+  mode = "create",
   isSubmitting = false,
   isSaved = false,
 }: PriceSplitProps) {
   const sessionTotal = shuttles * eachShuttlePrice + courtRentalFee;
   const splitPerPerson = sessionTotal / numberOfPlayers;
+  const submitLabel = mode === "edit" ? "Save Changes" : "Split Now";
   return (
     <>
       <div className="md:bg-white md:rounded-xl md:shadow md:p-6 relative">
@@ -132,9 +135,11 @@ export default function PriceSplit({
                 isSaved
                   ? "Session saved"
                   : isSubmitting
-                    ? "Saving session"
+                    ? mode === "edit"
+                      ? "Saving changes"
+                      : "Saving session"
                     : canSubmit
-                      ? "Split now"
+                      ? submitLabel
                       : "Add a guest player to continue"
               }
               className="md:w-full md:justify-center bg-primary-light text-primary-dark cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors"
@@ -146,7 +151,7 @@ export default function PriceSplit({
               ) : !canSubmit ? (
                 "Add a player first"
               ) : (
-                "Split Now →"
+                `${submitLabel}`
               )}
             </button>
           </div>

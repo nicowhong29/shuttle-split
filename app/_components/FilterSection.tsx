@@ -21,16 +21,16 @@ export default function FilterSection({
     <div className="bg-white rounded-2xl p-4 md:p-6 shadow">
       <div className="flex justify-between flex-col md:flex-row">
         <Link
-          className="bg-primary-dark flex flex-1 md:flex-none items-center px-6 py-3 cursor-pointer rounded-xl text-white hover:bg-primary transition mb-2 md:mb-0"
+          className="bg-primary-dark flex flex-1 md:flex-none items-center px-6 py-3 cursor-pointer rounded-xl text-white hover:bg-primary transition mb-3 md:mb-0"
           href="/session/new"
         >
           <CirclePlus className="mr-2" size={20} />
           <span className="font-bold">Create New Session</span>
         </Link>
-        <div className="flex">
-          <div className="relative inline-block mr-2">
+        <div className="grid w-full min-w-0 grid-cols-2 gap-2 md:flex md:w-auto md:gap-0">
+          <div className="relative min-w-0 md:mr-2">
             <select
-              className="appearance-none rounded-xl bg-pale py-2 pl-4 pr-10 text-base cursor-pointer outline-none h-full font-semibold md:w-64"
+              className="w-full min-w-0 appearance-none rounded-xl bg-pale py-2 pl-4 pr-10 text-base cursor-pointer outline-none h-full font-semibold md:w-64"
               name="venues"
               id="venues"
             >
@@ -41,13 +41,13 @@ export default function FilterSection({
                 </option>
               ))}
             </select>
-            <div className="pointer-events-none absolute inset-y-0 right-4 flex items-center ">
+            <div className="pointer-events-none absolute inset-y-0 right-2 md:right-4 flex items-center">
               <ChevronDown size={20} />
             </div>
           </div>
-          <div className="relative inline-block">
+          <div className="relative min-w-0">
             <select
-              className="appearance-none rounded-xl bg-pale py-2 pl-4 pr-10 text-base cursor-pointer outline-none h-full font-semibold md:w-44"
+              className="w-full min-w-0 appearance-none rounded-xl bg-pale py-2 pl-4 pr-10 text-base cursor-pointer outline-none h-full font-semibold md:w-44"
               name="sort"
               id="sort"
               value={sort}
