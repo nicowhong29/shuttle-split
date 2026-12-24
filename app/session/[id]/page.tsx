@@ -35,6 +35,7 @@ export default async function Page({
       court_duration,
       court_cost,
       shuttle_type,
+      tube_price,
       shuttles_used,
       shuttle_cost,
       total_cost,

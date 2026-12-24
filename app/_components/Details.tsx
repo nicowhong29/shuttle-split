@@ -82,8 +82,8 @@ export default function Details({
         </div>
       </div>
       <div className="p-4 md:p-6 bg-white rounded-b-xl">
-        <div className="flex justify-between items-center">
-          <div className="flex items-center">
+        <div className="flex flex-col md:flex-row justify-between items-center">
+          <div className="flex justify-between md:justify-baseline items-center w-full md:w-auto mb-3 md:mb-0">
             <div className="flex flex-col mr-2 md:mr-4">
               <span className="font-semibold text-xs">SHARE</span>
               <div>
@@ -109,12 +109,20 @@ export default function Details({
               </div>
             )}
           </div>
-          <Link
-            href={`/session/${id}`}
-            className="bg-primary-dark text-xs md:text-base rounded-xl font-bold px-4 py-2 shadow cursor-pointer text-white hover:bg-primary"
-          >
-            Receipt
-          </Link>
+          <div className="flex items-center justify-end w-full md:w-auto gap-3">
+            <Link
+              href={`/session/${id}/edit`}
+              className="bg-pale-light text-xs md:text-base rounded-xl font-bold px-4 py-2 shadow cursor-pointer hover:bg-pale-dark"
+            >
+              Edit
+            </Link>
+            <Link
+              href={`/session/${id}`}
+              className="bg-primary-dark text-xs md:text-base rounded-xl font-bold px-4 py-2 shadow cursor-pointer text-white hover:bg-primary"
+            >
+              Receipt
+            </Link>
+          </div>
         </div>
       </div>
     </div>
