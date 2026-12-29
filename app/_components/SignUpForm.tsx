@@ -28,6 +28,7 @@ export default function SignUpForm({
   newPassword,
   confirmPassword,
   showPassword,
+  newLoading,
   newError,
   setFirstName,
   setLastName,
@@ -53,7 +54,7 @@ export default function SignUpForm({
               id="firstName"
               type="text"
               name="firstName"
-              autoComplete="firstName"
+              autoComplete="given-name"
               required
               placeholder="First name"
               value={firstName}
@@ -71,7 +72,7 @@ export default function SignUpForm({
               id="lastName"
               type="text"
               name="lastName"
-              autoComplete="lastName"
+              autoComplete="family-name"
               required
               placeholder="Last name"
               value={lastName}
@@ -82,7 +83,7 @@ export default function SignUpForm({
       </div>
       <div className="flex flex-col">
         <label className="font-semibold text-xs mb-1" htmlFor="newEmail">
-          New Email
+          Email
         </label>
         <div className="relative flex items-center">
           <UserRound
@@ -94,7 +95,7 @@ export default function SignUpForm({
             id="newEmail"
             type="email"
             name="newEmail"
-            autoComplete="newEmail"
+            autoComplete="email"
             required
             placeholder="Your email address"
             value={newEmail}
@@ -116,11 +117,11 @@ export default function SignUpForm({
           />
           <input
             className="py-2.5 pl-10 pr-3 bg-pale rounded w-full"
-            id="password"
+            id="newPassword"
             type={showPassword ? "text" : "password"}
             name="newPassword"
             placeholder="Your password"
-            autoComplete="current-password"
+            autoComplete="new-password"
             required
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
@@ -128,6 +129,7 @@ export default function SignUpForm({
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
+            aria-label={showPassword ? "Hide passwords" : "Show passwords"}
             className="absolute right-3.5 text-gray-400 hover:text-gray-600 focus:outline-none"
           >
             {showPassword ? (
@@ -137,11 +139,18 @@ export default function SignUpForm({
             )}
           </button>
         </div>
-        <span className="font-bold text-xs text-red-500">{newError}</span>
+        {newError && (
+          <span className="mt-1 font-semibold text-xs text-red-500" role="alert">
+            {newError}
+          </span>
+        )}
       </div>
       <div className="flex flex-col">
         <div className="flex items-center justify-between">
-          <label className="font-semibold text-xs mb-1" htmlFor="password">
+          <label
+            className="font-semibold text-xs mb-1"
+            htmlFor="confirmPassword"
+          >
             Confirm Password
           </label>
         </div>
@@ -153,11 +162,11 @@ export default function SignUpForm({
           />
           <input
             className="py-2.5 pl-10 pr-3 bg-pale rounded w-full"
-            id="password"
+            id="confirmPassword"
             type={showPassword ? "text" : "password"}
-            name="password"
+            name="confirmPassword"
             placeholder="Confirm password"
-            autoComplete="confirm-password"
+            autoComplete="new-password"
             required
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
@@ -165,6 +174,7 @@ export default function SignUpForm({
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
+            aria-label={showPassword ? "Hide passwords" : "Show passwords"}
             className="absolute right-3.5 text-gray-400 hover:text-gray-600 focus:outline-none"
           >
             {showPassword ? (
@@ -179,8 +189,12 @@ export default function SignUpForm({
       <button
         className="rounded-lg py-3 bg-primary flex items-center justify-center h-11 w-full cursor-pointer hover:bg-primary-dark"
         type="submit"
+        disabled={newLoading}
+        aria-busy={newLoading}
       >
-        <span className="font-bold mr-2 text-white">Get Started • Sign Up</span>
+        <span className="font-bold mr-2 text-white">
+          {newLoading ? "Creating account..." : "Create account"}
+        </span>
         <ArrowRight color="#ffffff" />
       </button>
     </form>

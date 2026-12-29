@@ -2,6 +2,7 @@
 
 import { FileText, Printer } from "lucide-react";
 import { useState } from "react";
+import Link from "next/link";
 
 export interface ReceiptPlayer {
   name: string;
@@ -318,34 +319,56 @@ export function DownloadReceiptButton({
   return (
     <div
       className={
-        mode === "print" ? "flex flex-col items-end" : "flex flex-col items-end"
+        mode === "print"
+          ? "flex flex-col items-stretch sm:items-end"
+          : "flex flex-col items-stretch md:items-end"
       }
     >
-      <button
-        type="button"
-        onClick={handleDownload}
-        disabled={downloading}
+      <div
         className={
-          mode === "print"
-            ? "flex shrink-0 items-center bg-primary text-white py-2 px-4 rounded-lg cursor-pointer disabled:cursor-not-allowed disabled:opacity-70"
-            : "flex items-center bg-pale cursor-pointer py-3 px-6 rounded-xl disabled:cursor-not-allowed disabled:opacity-70"
+          mode === "print" ? "flex items-center gap-2" : "contents"
         }
       >
-        {mode === "print" ? (
-          <Printer className="mr-2" />
-        ) : (
-          <FileText className="mr-2" />
+        {mode === "print" && (
+          <Link
+            href={`/session/${sessionId}/edit`}
+            className="flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-pale-dark bg-white px-5 py-2.5 text-sm font-bold text-dark shadow-sm transition-colors hover:border-primary hover:text-primary-dark"
+          >
+            Edit
+          </Link>
         )}
-        <span className="font-bold">
-          {downloading
-            ? mode === "print"
-              ? "Preparing..."
-              : "Generating PDF..."
-            : mode === "print"
-              ? "Print Receipt"
-              : "Download PDF"}
-        </span>
-      </button>
+        <button
+          type="button"
+          onClick={handleDownload}
+          disabled={downloading}
+          className={
+            mode === "print"
+              ? "flex min-h-11 flex-1 sm:flex-none shrink-0 items-center justify-center rounded-xl bg-primary-dark px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors enabled:hover:bg-primary cursor-pointer disabled:cursor-not-allowed disabled:opacity-70"
+              : "flex w-full md:w-auto min-h-11 items-center justify-center bg-pale cursor-pointer py-3 px-2 sm:px-3 md:px-6 rounded-xl text-xs sm:text-sm md:text-base disabled:cursor-not-allowed disabled:opacity-70"
+          }
+        >
+          {mode === "print" ? (
+            <Printer className="mr-2 h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
+          ) : (
+            <FileText className="mr-1.5 h-4 w-4 shrink-0 md:mr-2 md:h-5 md:w-5" />
+          )}
+          <span
+            className={
+              mode === "print"
+                ? "font-bold whitespace-nowrap"
+                : "font-bold leading-tight text-center"
+            }
+          >
+            {downloading
+              ? mode === "print"
+                ? "Preparing..."
+                : "Generating PDF..."
+              : mode === "print"
+                ? "Print Receipt"
+                : "Download PDF"}
+          </span>
+        </button>
+      </div>
       {error && (
         <p className="mt-2 text-right text-sm text-red-600" role="alert">
           {error}

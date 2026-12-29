@@ -42,6 +42,11 @@ export default async function Dashboard({
   const sortParam = params.sort;
   const requestedSort = typeof sortParam === "string" ? sortParam : undefined;
   const sort = isSessionSort(requestedSort) ? requestedSort : "recent";
+  const venueParam = params.venue;
+  const requestedVenue =
+    typeof venueParam === "string" && venueParam !== "default"
+      ? venueParam.trim()
+      : "";
   const pageParam = params.page;
   const requestedPage =
     typeof pageParam === "string" ? Number(pageParam) : Number.NaN;
@@ -71,6 +76,11 @@ export default async function Dashboard({
     WHERE s.organizer_id = ${user.id}
     GROUP BY s.id
     ORDER BY
+      CASE
+        WHEN ${requestedVenue} <> '' AND s.venue_name = ${requestedVenue}
+        THEN 0
+        ELSE 1
+      END ASC,
       CASE
         WHEN ${sort} = 'unpaid'
         THEN COUNT(p.id) FILTER (WHERE p.has_paid IS NOT TRUE)
@@ -206,10 +216,18 @@ export default async function Dashboard({
   const venues = Array.from(
     new Set(sessions.map((session) => session.venue_name)),
   ).sort((first, second) => first.localeCompare(second));
+  const selectedVenue = venues.includes(requestedVenue)
+    ? requestedVenue
+    : "default";
 
   return (
     <section className="md:mx-auto pt-10 flex-1 max-w-full md:max-w-4/5 mb-10">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+      <div className="mb-6 flex items-end justify-between gap-4">
+        <h1 className="text-3xl font-bold text-dark md:text-4xl">
+          Your sessions
+        </h1>
+      </div>
+      <div className="mb-6 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
         {dashboards.map((dash) => (
           <Cards
             key={dash.id}
@@ -226,6 +244,7 @@ export default async function Dashboard({
         <FilterSection
           sessionCount={sessions.length}
           venues={venues}
+          selectedVenue={selectedVenue}
           sort={sort}
         />
       </div>
@@ -243,6 +262,7 @@ export default async function Dashboard({
         activePage={activePage}
         totalPages={totalPages}
         sort={sort}
+        venue={selectedVenue}
       />
     </section>
   );

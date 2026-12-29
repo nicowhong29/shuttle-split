@@ -28,7 +28,7 @@ export default function PriceSplit({
   const submitLabel = mode === "edit" ? "Save Changes" : "Split Now";
   return (
     <>
-      <div className="md:bg-white md:rounded-xl md:shadow md:p-6 relative">
+      <div className="relative md:rounded-2xl md:border md:border-pale-dark md:bg-white md:p-6 md:shadow-sm">
         <div className="mb-4 hidden md:block">
           <h2 className="text-3xl font-bold text-gray-900">Split Breakdown</h2>
           <p className="text-xs text-gray-500 mt-0.5">
@@ -119,7 +119,7 @@ export default function PriceSplit({
             </span>
           </div>
         </div>
-        <div className="fixed bottom-4 left-6 right-5 z-50 p-4 bg-purple-dark  shadow-lg md:static rounded-2xl md:border md:p-5">
+        <div className="fixed bottom-4 left-6 right-5 z-50 rounded-2xl border border-white/10 bg-purple-dark p-4 shadow-xl md:static md:p-5">
           <div className="text-xs text-gray-400 font-semibold mb-1 md:mb-2">
             SPLIT PER PERSON
           </div>

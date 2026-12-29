@@ -7,18 +7,32 @@ import { useRouter } from "next/navigation";
 interface FilterSectionProps {
   sessionCount: number;
   venues: string[];
+  selectedVenue: string;
   sort: string;
 }
 
 export default function FilterSection({
   sessionCount,
   venues,
+  selectedVenue,
   sort,
 }: FilterSectionProps) {
   const router = useRouter();
 
+  const updateFilters = (nextVenue: string, nextSort: string) => {
+    const params = new URLSearchParams();
+    if (nextVenue !== "default") {
+      params.set("venue", nextVenue);
+    }
+    if (nextSort !== "recent") {
+      params.set("sort", nextSort);
+    }
+    const query = params.toString();
+    router.replace(query ? `/dashboard?${query}` : "/dashboard");
+  };
+
   return (
-    <div className="bg-white rounded-2xl p-4 md:p-6 shadow">
+    <div className="rounded-2xl border border-pale-dark bg-white p-4 shadow-sm md:p-5">
       <div className="flex justify-between flex-col md:flex-row">
         <Link
           className="bg-primary-dark flex flex-1 md:flex-none items-center px-6 py-3 cursor-pointer rounded-xl text-white hover:bg-primary transition mb-3 md:mb-0"
@@ -33,6 +47,10 @@ export default function FilterSection({
               className="w-full min-w-0 appearance-none rounded-xl bg-pale py-2 pl-4 pr-10 text-base cursor-pointer outline-none h-full font-semibold md:w-64"
               name="venues"
               id="venues"
+              value={selectedVenue}
+              onChange={(event) =>
+                updateFilters(event.currentTarget.value, sort)
+              }
             >
               <option value="default">All Venues ({sessionCount})</option>
               {venues.map((venue) => (
@@ -51,14 +69,9 @@ export default function FilterSection({
               name="sort"
               id="sort"
               value={sort}
-              onChange={(event) => {
-                const nextSort = event.currentTarget.value;
-                router.replace(
-                  nextSort === "recent"
-                    ? "/dashboard"
-                    : `/dashboard?sort=${nextSort}`,
-                );
-              }}
+              onChange={(event) =>
+                updateFilters(selectedVenue, event.currentTarget.value)
+              }
             >
               <option value="recent">Recent first</option>
               <option value="unpaid">Unpaid first</option>
