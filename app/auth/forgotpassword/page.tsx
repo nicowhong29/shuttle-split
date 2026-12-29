@@ -19,25 +19,24 @@ export default function ForgotPassword() {
     setStatus("loading");
     setErrorMessage("");
 
-    const result = await app.sendForgotPasswordEmail(email);
-    if (result.status === "ok") {
-      setStatus("sent");
-      toast.success("Password reset link sent!", {
-        description: `Please check ${email} for your reset instructions.`,
-      });
-    } else {
+    try {
+      const result = await app.sendForgotPasswordEmail(email);
+      if (result.status === "ok") {
+        setStatus("sent");
+        toast.success("Reset link sent", {
+          description: `Check ${email} for your password reset instructions.`,
+        });
+      } else {
+        setStatus("error");
+        setErrorMessage(
+          result.error?.message ||
+            "We couldn't send the reset link. Check the email address and try again.",
+        );
+      }
+    } catch {
       setStatus("error");
-      setErrorMessage(result.error?.message || "Failed to sent reset email");
-    }
-
-    if (status === "sent") {
-      return (
-        <div>
-          <h1>Check your Email</h1>
-          <p>
-            We sent a password reset link to <strong>{email}</strong>.
-          </p>
-        </div>
+      setErrorMessage(
+        "We couldn't send the reset link. Check the email address and try again.",
       );
     }
   };
@@ -52,9 +51,16 @@ export default function ForgotPassword() {
         Reset your password
       </h3>
       <p className="text-xs text-center mb-4 md:text-sm">
-        Enter your registered email and we&#39;ll send you a link to reset your
-        court credentials.
+        Enter the email address you use for ShuttleSplit. We’ll send a password reset link.
       </p>
+      {status === "sent" ? (
+        <div className="mb-6 rounded-lg bg-pale p-4 text-center" role="status">
+          <p className="font-bold">Check your email</p>
+          <p className="mt-1 text-sm">
+            We sent reset instructions to <strong>{email}</strong>.
+          </p>
+        </div>
+      ) : (
       <form
         onSubmit={handleSubmit}
         className="flex flex-col gap-4 max-w-sm md:max-w-full mb-6"
@@ -82,7 +88,11 @@ export default function ForgotPassword() {
           </div>
         </div>
 
-        {status === "error" && <p style={{ color: "red" }}>{errorMessage}</p>}
+        {status === "error" && (
+          <p className="text-sm font-semibold text-red-600" role="alert">
+            {errorMessage}
+          </p>
+        )}
 
         <button
           className="rounded-lg py-3 bg-primary flex items-center justify-center h-11 w-full cursor-pointer hover:bg-primary-dark"
@@ -90,11 +100,12 @@ export default function ForgotPassword() {
           disabled={status === "loading"}
         >
           <span className="font-bold mr-2 text-white">
-            {status === "loading" ? "Sending..." : "Send reset link"}
+            {status === "loading" ? "Sending link..." : "Send reset link"}
           </span>
           <ArrowRight color="#ffffff" />
         </button>
       </form>
+      )}
 
       <div className="bg-pale p-4 rounded-2xl">
         <p className="text-sm flex items-center justify-center">

@@ -84,9 +84,10 @@ export default function Help() {
             </summary>
             <p className="mt-2 text-sm text-neutral-600 mb-3">
               On the session page, review or edit the message in Outgoing
-              Preview. Use Copy Summary on desktop, or select and copy the text
-              manually on mobile, then share it with any messaging app. WhatsApp
-              is optional. You can also download the receipt to share.
+              Preview, then select Copy Summary and share it with any messaging
+              app. If copying isn&#39;t available on your device, select and
+              copy the text manually. WhatsApp is optional. You can also
+              download the receipt to share.
             </p>
           </details>
         </div>

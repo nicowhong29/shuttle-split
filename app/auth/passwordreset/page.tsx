@@ -1,8 +1,9 @@
 "use client";
 
 import { useHexclaveApp } from "@hexclave/next";
-import { ArrowRight, AtSign, Check, Circle, LockKeyhole } from "lucide-react";
+import { ArrowRight, Check, Circle, LockKeyhole } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -34,14 +35,16 @@ export default function PasswordReset() {
 
     if (password !== confirmPassword) {
       setStatus("error");
-      setErrorMessage("New passwords do not match.");
+      setErrorMessage(
+        "Passwords don't match. Enter the same password in both fields.",
+      );
       return;
     }
 
     const failedRule = rules.find((rule) => !rule.met);
     if (failedRule) {
       setStatus("error");
-      setErrorMessage(`Password requirement not met: ${failedRule.label}`);
+      setErrorMessage(`Use a password with ${failedRule.label.toLowerCase()}.`);
       return;
     }
 
@@ -50,12 +53,13 @@ export default function PasswordReset() {
     try {
       const result = await app.resetPassword({ code, password });
       if (result.status === "ok") {
-        toast.success("Password successfully changed");
+        toast.success("Password updated");
         router.push("/auth?tab=login");
       } else {
         setStatus("error");
         setErrorMessage(
-          result.error?.message || "Invalid or expired reset link",
+          result.error?.message ||
+            "This reset link is invalid or expired. Request a new reset link.",
         );
       }
     } catch (err: unknown) {
@@ -63,13 +67,26 @@ export default function PasswordReset() {
       setErrorMessage(
         err instanceof Error
           ? err.message
-          : "Password does not meet security requirements.",
+          : "We couldn't update your password. Try requesting a new reset link.",
       );
     }
   };
 
   if (!code) {
-    return <p>Invalid password reset link. Missing verification code.</p>;
+    return (
+      <div className="mx-auto max-w-md rounded-lg bg-white p-5 text-center drop-shadow">
+        <h1 className="text-xl font-bold">This reset link is incomplete</h1>
+        <p className="mt-2 text-sm">
+          Request a new reset link before setting a password.
+        </p>
+        <Link
+          href="/auth/forgotpassword"
+          className="mt-4 inline-block font-semibold text-primary-dark underline"
+        >
+          Request reset link
+        </Link>
+      </div>
+    );
   }
 
   return (
@@ -80,7 +97,7 @@ export default function PasswordReset() {
         </div>
       </div>
       <h3 className="font-bold text-center text-lg md:text-3xl">
-        Set New Password
+        Set new password
       </h3>
       <form
         onSubmit={handleSubmit}
@@ -91,18 +108,15 @@ export default function PasswordReset() {
             New Password
           </label>
           <div className="relative flex items-center">
-            <AtSign
-              color="#6F7973"
-              className="absolute left-3.5 h-5 w-5 text-gray-400 pointer-events-none"
-            />
+            <LockKeyhole className="absolute left-3.5 h-5 w-5 text-gray-400 pointer-events-none" />
             <input
               className="py-2.5 pl-10 pr-3 bg-pale rounded w-full"
               id="password"
               type="password"
               name="password"
-              autoComplete="password"
+              autoComplete="new-password"
               required
-              placeholder="Password"
+              placeholder="Create a password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               onBlur={() => setPasswordTouched(true)}
@@ -134,25 +148,26 @@ export default function PasswordReset() {
             Confirm New Password
           </label>
           <div className="relative flex items-center">
-            <AtSign
-              color="#6F7973"
-              className="absolute left-3.5 h-5 w-5 text-gray-400 pointer-events-none"
-            />
+            <LockKeyhole className="absolute left-3.5 h-5 w-5 text-gray-400 pointer-events-none" />
             <input
               className="py-2.5 pl-10 pr-3 bg-pale rounded w-full"
               id="confirmPassword"
               type="password"
               name="confirmPassword"
-              autoComplete="confirmPassword"
+              autoComplete="new-password"
               required
-              placeholder="Confirm Password"
+              placeholder="Confirm your password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
             />
           </div>
         </div>
 
-        {status === "error" && <p style={{ color: "red" }}>{errorMessage}</p>}
+        {status === "error" && (
+          <p className="text-sm font-semibold text-red-600" role="alert">
+            {errorMessage}
+          </p>
+        )}
 
         <button
           className="rounded-lg py-3 bg-primary flex items-center justify-center h-11 w-full cursor-pointer hover:bg-primary-dark"
@@ -160,7 +175,7 @@ export default function PasswordReset() {
           disabled={status === "loading"}
         >
           <span className="font-bold mr-2 text-white">
-            {status === "loading" ? "Sending..." : "Set new password"}
+            {status === "loading" ? "Updating password..." : "Set new password"}
           </span>
           <ArrowRight color="#ffffff" />
         </button>

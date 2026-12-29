@@ -85,11 +85,11 @@ export default async function EditSession({
       <section className="md:mx-auto flex-1 max-w-full md:max-w-4/5 mb-6">
         <BackButton title="Back to Dashboard" link="/dashboard" />
 
-        <div className="flex flex-col mb-2">
-          <h1 className="text-2xl md:text-4xl font-bold mb-1 text-left">
+        <div className="mb-6 rounded-2xl border border-pale-dark bg-white px-5 py-5 shadow-sm md:px-7">
+          <h1 className="mb-2 text-3xl font-bold text-left md:text-4xl">
             Edit Session
           </h1>
-          <p className="text-sm md:text-base mb-1">
+          <p className="mb-1 text-sm font-semibold text-primary-dark md:text-base">
             Match #{session.id.slice(0, 8).toUpperCase()}
           </p>
           <p className="text-sm md:text-base mb-2">

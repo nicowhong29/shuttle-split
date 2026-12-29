@@ -6,7 +6,6 @@ import {
   Banknote,
   CirclePile,
   ClockFading,
-  Dot,
   UserRoundGroup,
 } from "lucide-react";
 import { hexclaveServerApp } from "@/app/hexclave/server";
@@ -31,6 +30,8 @@ export default async function Page({
     SELECT
       id,
       venue_name,
+      court_number,
+      TO_CHAR(court_time, 'HH12:MI AM') AS court_time,
       TO_CHAR(session_date, 'Mon DD, YYYY') AS session_date,
       court_duration,
       court_cost,
@@ -107,22 +108,22 @@ export default async function Page({
         title={canEdit ? "Back to Dashboard" : "Back to Home"}
         link={canEdit ? "/dashboard" : "/"}
       />
-      <div className="flex items-center justify-between mb-2">
-        <div className="flex flex-col mb-2 text-center">
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col">
           <h1 className="text-2xl md:text-4xl font-bold mb-1 text-left">
             Receipt
           </h1>
-          <p className="text-center text-sm md:text-base">
+          <p className="text-sm md:text-base">
             Match #{session.id.slice(0, 8).toUpperCase()}
           </p>
         </div>
         <DownloadReceiptButton mode="print" {...receiptData} />
       </div>
       <div className="grid grid-cols-12 gap-6 last:gap-3">
-        <div className="rounded-xl shadow py-6 px-4 col-span-12 md:col-span-5 bg-white">
-          <div className="flex justify-between mb-3">
-            <span className="font-bold">{session.venue_name}</span>
-            <span className="flex items-center text-xs bg-gray-100 rounded-xl px-2">
+        <div className="col-span-12 rounded-2xl border border-pale-dark bg-white px-5 py-6 shadow-sm md:px-6 xl:col-span-5">
+          <div className="mb-4 flex flex-wrap justify-between gap-2">
+            <span className="min-w-0 font-bold break-words">{session.venue_name}</span>
+            <span className="flex items-center rounded-xl bg-gray-100 px-2 text-xs">
               {session.session_date}
             </span>
           </div>
@@ -171,7 +172,7 @@ export default async function Page({
             </div>
           </div>
         </div>
-        <div className="col-span-12 md:col-span-7 bg-white shadow rounded-xl p-4">
+        <div className="col-span-12 rounded-2xl border border-pale-dark bg-white p-5 shadow-sm md:p-6 xl:col-span-7">
           <div className="flex justify-between mb-2">
             <div className="flex items-center">
               <Banknote className="mr-1 md:hidden" />
@@ -203,8 +204,14 @@ export default async function Page({
             />
           ))}
         </div>
-        <div className="col-span-12 md:col-start-6 md:col-span-7 bg-white shadow rounded-xl p-4 mb-7">
-          <Whatsapp {...receiptData} />
+        <div className="col-span-12 mb-7 rounded-2xl border border-pale-dark bg-white p-5 shadow-sm md:p-6 xl:col-start-6 xl:col-span-7">
+          <Whatsapp
+            {...receiptData}
+            courtNumber={
+              session.court_number == null ? null : Number(session.court_number)
+            }
+            courtTime={session.court_time ?? null}
+          />
         </div>
       </div>
     </section>

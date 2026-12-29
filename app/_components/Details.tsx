@@ -35,12 +35,12 @@ export default function Details({
   typeOfShuttles,
 }: DetailsProps) {
   return (
-    <div className="shadow-md rounded-xl mb-6">
-      <div className="bg-white p-4 pb-0 md:p-6 md:pb-0 rounded-t-xl">
-        <div className="flex flex-col md:flex-row md:justify-between justify-normal border-b border-b-pale-dark pb-4">
+    <article className="mb-6 overflow-hidden rounded-2xl border border-pale-dark bg-white shadow-sm">
+      <div className="p-5 md:p-6">
+        <div className="flex flex-col justify-normal border-b border-b-pale-dark pb-4 lg:flex-row lg:justify-between">
           <div className="flex flex-col">
-            <div className="flex flex-col md:flex-row md:items-center mb-2 md:mb-1">
-              <div className="flex items-center mb-2 md:mb-0">
+            <div className="mb-2 flex flex-col md:mb-3 lg:flex-row lg:items-center lg:mb-1">
+              <div className="mb-2 flex items-center md:mb-2 lg:mb-0">
                 {courtNumber && (
                   <span className="bg-pale-dark text-sm px-4 py-1 rounded-lg font-semibold mr-4">
                     Court {courtNumber}
@@ -73,18 +73,20 @@ export default function Details({
               </span>
             </div>
           </div>
-          <div className="flex md:flex-col justify-between md:justify-normal items-end bg-pale rounded-xl py-2 px-2 md:px-4 md:py-2 font-semibold">
-            <span className="text-zinc-600 text-xs md:text-sm">
+          <div className="mt-3 flex justify-between items-end rounded-xl bg-pale px-4 py-3 font-semibold md:min-w-44 md:mt-4 lg:mt-0 lg:flex-col lg:justify-center">
+            <span className="text-primary-gray text-xs md:text-sm lg:text-left">
               Court {courtPrice} + Shuttles {shuttlePrice}
             </span>
-            <span className="text-xs md:text-sm">Total: {totalPrice}</span>
+            <span className="text-xs md:mt-1 md:text-lg md:text-primary-dark">
+              Total: {totalPrice}
+            </span>
           </div>
         </div>
       </div>
-      <div className="p-4 md:p-6 bg-white rounded-b-xl">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <div className="flex justify-between md:justify-baseline items-center w-full md:w-auto mb-3 md:mb-0">
-            <div className="flex flex-col mr-2 md:mr-4">
+      <div className="bg-pale px-5 py-4 md:px-6">
+        <div className="flex flex-col items-center justify-between lg:flex-row">
+          <div className="mb-3 flex w-full items-center justify-between md:mb-4 lg:mb-0 lg:w-auto lg:justify-start">
+            <div className="mr-4 flex min-w-28 flex-col md:mr-6">
               <span className="font-semibold text-xs">SHARE</span>
               <div>
                 <span className="font-bold text-primary-dark text-base md:text-xl">
@@ -109,22 +111,22 @@ export default function Details({
               </div>
             )}
           </div>
-          <div className="flex items-center justify-end w-full md:w-auto gap-3">
+          <div className="flex w-full items-center justify-end gap-3 lg:w-auto">
             <Link
               href={`/session/${id}/edit`}
-              className="bg-pale-light text-xs md:text-base rounded-xl font-bold px-4 py-2 shadow cursor-pointer hover:bg-pale-dark"
+              className="rounded-xl border border-pale-dark bg-white px-5 py-2.5 text-sm font-bold text-dark shadow-sm transition-colors hover:border-primary hover:text-primary-dark"
             >
               Edit
             </Link>
             <Link
               href={`/session/${id}`}
-              className="bg-primary-dark text-xs md:text-base rounded-xl font-bold px-4 py-2 shadow cursor-pointer text-white hover:bg-primary"
+              className="rounded-xl bg-primary-dark px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-primary"
             >
               Receipt
             </Link>
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

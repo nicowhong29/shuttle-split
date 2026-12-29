@@ -32,6 +32,7 @@ export default function LoginForm({
   rememberMe,
   showPassword,
   error,
+  loading,
   setEmail,
   setPassword,
   setRememberMe,
@@ -56,8 +57,8 @@ export default function LoginForm({
       className="flex flex-col gap-4 max-w-sm md:max-w-full"
     >
       <div className="flex flex-col mb-">
-        <label className="font-semibold text-xs mb-1" htmlFor="username">
-          Username
+        <label className="font-semibold text-xs mb-1" htmlFor="email">
+          Email
         </label>
         <div className="relative flex items-center">
           <AtSign
@@ -109,6 +110,7 @@ export default function LoginForm({
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
             className="absolute right-3.5 text-gray-400 hover:text-gray-600 focus:outline-none"
           >
             {showPassword ? (
@@ -118,7 +120,11 @@ export default function LoginForm({
             )}
           </button>
         </div>
-        <span className="font-bold text-xs text-red-500">{error}</span>
+        {error && (
+          <span className="mt-1 font-semibold text-xs text-red-500" role="alert">
+            {error}
+          </span>
+        )}
       </div>
       <label className="flex items-center gap-2.5 cursor-pointer select-none text-sm text-gray-700">
         <input
@@ -138,14 +144,18 @@ export default function LoginForm({
           {rememberMe && <Check className="h-3.5 w-3.5 stroke-3 text-white" />}
         </div>
 
-        <span>Remember credentials</span>
+        <span>Remember email</span>
       </label>
 
       <button
         className="rounded-lg py-3 bg-primary flex items-center justify-center h-11 w-full cursor-pointer hover:bg-primary-dark"
         type="submit"
+        disabled={loading}
+        aria-busy={loading}
       >
-        <span className="font-bold mr-2 text-white">Log In</span>
+        <span className="font-bold mr-2 text-white">
+          {loading ? "Logging in..." : "Log in"}
+        </span>
         <ArrowRight color="#ffffff" />
       </button>
     </form>

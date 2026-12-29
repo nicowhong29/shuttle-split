@@ -16,25 +16,29 @@ export default function Cards({
   smallInfo,
 }: CardsProps) {
   return (
-    <div className="bg-white rounded-2xl p-4 md:p-6 shadow">
-      <div className="flex pb-8 border-b border-b-pale mb-5 items-start">
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-pale-dark bg-white shadow-sm">
+      <div className="flex flex-1 items-start p-5 md:p-6">
         <div className="flex flex-col flex-1">
-          <h3 className="font-bold text-gray-900 mb-3">
+          <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.08em] text-primary-gray">
             {title.toLocaleUpperCase()}
           </h3>
-          <div className="flex items-baseline">
-            <span className="text-4xl font-bold mr-1">{info}</span>
-            <span className="text-base font-semibold text-primary-dark">
+          <div className="flex min-w-0 flex-col items-start">
+            <span className="break-words text-3xl font-bold tabular-nums text-dark md:text-4xl lg:text-5xl">
+              {info}
+            </span>
+            <span className="mt-1 text-sm font-semibold text-primary-dark md:text-base">
               {secondaryInfo}
             </span>
           </div>
         </div>
-        <div className="bg-pale rounded-2xl p-3">{icon}</div>
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-light text-primary-dark">
+          {icon}
+        </div>
       </div>
-      <div className="flex items-center">
-        <span className="mr-2">{smallIcon}</span>
-        <span className="text-sm">{smallInfo}</span>
+      <div className="flex items-center gap-2 border-t border-pale-dark bg-pale px-5 py-3 md:px-6">
+        <span className="text-primary-dark">{smallIcon}</span>
+        <span className="text-sm font-semibold text-dark">{smallInfo}</span>
       </div>
-    </div>
+    </article>
   );
 }

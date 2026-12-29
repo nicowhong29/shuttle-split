@@ -5,6 +5,7 @@ interface PaginationProps {
   activePage: number;
   totalPages: number;
   sort: string;
+  venue: string;
 }
 
 type PageItem = number | "ellipsis";
@@ -37,6 +38,7 @@ export default function Pagination({
   activePage,
   totalPages,
   sort,
+  venue,
 }: PaginationProps) {
   if (totalPages <= 1) {
     return null;
@@ -46,6 +48,9 @@ export default function Pagination({
     const params = new URLSearchParams({ page: String(page) });
     if (sort !== "recent") {
       params.set("sort", sort);
+    }
+    if (venue !== "default") {
+      params.set("venue", venue);
     }
     return `/dashboard?${params.toString()}`;
   };

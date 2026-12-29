@@ -113,7 +113,7 @@ export default function SessionForm({
           Session saved successfully.
         </p>
       )}
-      <div className="bg-white rounded-xl p-4 mb-4">
+      <div className="mb-4 rounded-2xl border border-pale-dark bg-white p-5 shadow-sm md:p-6">
         <div className="flex items-center mb-5">
           <div className="bg-primary-light w-10 h-10 flex items-center justify-center rounded-full mr-3">
             <MapPinned size={20} className="text-primary-dark" />
@@ -125,7 +125,7 @@ export default function SessionForm({
         </div>
         <div className="flex flex-column gap-2">
           <div className="w-full">
-            <label className="font-semibold text-xs mb-1" htmlFor="">
+            <label className="font-semibold text-xs mb-1" htmlFor="venue">
               VENUE <span className="text-red-500">*</span>
             </label>
             <div className="relative flex items-center mb-2">
@@ -147,7 +147,7 @@ export default function SessionForm({
             </div>
           </div>
           <div className="w-full">
-            <label className="font-semibold text-xs mb-1" htmlFor="">
+            <label className="font-semibold text-xs mb-1" htmlFor="courtNumber">
               COURT NUMBER <span className="text-red-500">*</span>
             </label>
             <div className="relative flex items-center mb-2">
@@ -175,7 +175,7 @@ export default function SessionForm({
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div className="min-w-0">
-            <label className="font-semibold text-xs mb-1" htmlFor="">
+            <label className="font-semibold text-xs mb-1" htmlFor="date">
               DATE <span className="text-red-500">*</span>
             </label>
             <div className="relative flex items-center md:mb-4">
@@ -197,7 +197,7 @@ export default function SessionForm({
             </div>
           </div>
           <div className="min-w-0">
-            <label className="font-semibold text-xs mb-1" htmlFor="">
+            <label className="font-semibold text-xs mb-1" htmlFor="time">
               TIME <span className="text-red-500">*</span>
             </label>
             <div className="relative flex items-center mb-2 md:mb-4">
@@ -220,7 +220,7 @@ export default function SessionForm({
             </div>
           </div>
         </div>
-        <label className="font-semibold text-xs mb-1" htmlFor="">
+        <label className="font-semibold text-xs mb-1" htmlFor="court">
           COURT RENTAL FEE <span className="text-red-500">*</span>
         </label>
         <div className="relative flex items-center mb-4">
@@ -255,7 +255,7 @@ export default function SessionForm({
             }}
           />
         </div>
-        <label className="font-semibold text-xs mb-1" htmlFor="">
+        <label className="font-semibold text-xs mb-1" htmlFor="duration">
           DURATION (hr) <span className="text-red-500">*</span>
         </label>
         <div className="relative flex items-center">
@@ -279,7 +279,7 @@ export default function SessionForm({
           />
         </div>
       </div>
-      <div className="bg-white rounded-xl p-4 mb-4">
+      <div className="mb-4 rounded-2xl border border-pale-dark bg-white p-5 shadow-sm md:p-6">
         <div className="flex items-center mb-5">
           <div className="bg-primary-light w-10 h-10 flex items-center justify-center rounded-full mr-3">
             <Whistle size={20} className="text-primary-dark" />
@@ -325,6 +325,7 @@ export default function SessionForm({
           <div className="flex flex-col items-center justify-center text-center">
             <div className="relative flex items-center justify-center">
               <input
+                id="shuttlesUsed"
                 type="text"
                 inputMode="numeric"
                 pattern="[0-9]*"
@@ -342,9 +343,12 @@ export default function SessionForm({
               />
             </div>
 
-            <span className="text-sm font-bold text-[#054A36] tracking-tight">
+            <label
+              htmlFor="shuttlesUsed"
+              className="text-sm font-bold text-[#054A36] tracking-tight"
+            >
               shuttles opened
-            </span>
+            </label>
           </div>
           <button
             type="button"
@@ -356,14 +360,17 @@ export default function SessionForm({
           </button>
         </div>
       </div>
-      <div className="bg-white rounded-xl p-4 mb-4">
+      <div className="mb-4 rounded-2xl border border-pale-dark bg-white p-5 shadow-sm md:p-6">
         <div className="flex items-center mb-5">
           <div className="bg-primary-light w-10 h-10 flex items-center justify-center rounded-full mr-3">
             <User size={20} className="text-primary-dark" />
           </div>
           <div className="flex flex-col">
             <h3 className="font-bold">Players</h3>
-            <p className="text-sm">Tap courtside to toggle player share</p>
+            <p className="text-sm">
+              Everyone listed splits the cost equally; remove guests to exclude
+              them
+            </p>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-2 mb-4">
