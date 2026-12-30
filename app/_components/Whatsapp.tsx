@@ -10,6 +10,7 @@ import {
 interface WhatsappProps extends ReceiptData {
   courtNumber?: number | null;
   courtTime?: string | null;
+  receiptUrl?: string | null;
 }
 
 export default function Whatsapp({
@@ -18,6 +19,7 @@ export default function Whatsapp({
   sessionDate,
   courtNumber,
   courtTime,
+  receiptUrl,
   courtDuration,
   courtCost,
   shuttleType,
@@ -43,7 +45,8 @@ export default function Whatsapp({
     `Court (${courtDuration}h): RM ${courtCost.toFixed(2)}\n` +
     `Shuttles (${shuttlesUsed}x ${shuttleType}): RM ${shuttleCost.toFixed(2)}\n` +
     `Total: RM ${totalPrice.toFixed(2)} • RM ${perPersonPrice.toFixed(2)} / person\n` +
-    `Players: ${players.map((player) => player.name).join(", ")}`;
+    `Players: ${players.map((player) => player.name).join(", ")}` +
+    (receiptUrl ? `\nReceipt: ${receiptUrl}` : "");
 
   const [text, setText] = useState(templates);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">(
@@ -80,7 +83,7 @@ export default function Whatsapp({
       <div className="md:mb-2">
         <textarea
           id={previewId}
-          rows={6}
+          rows={7}
           value={text}
           onChange={(e) => {
             setText(e.target.value);

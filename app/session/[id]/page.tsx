@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { hexclaveServerApp } from "@/app/hexclave/server";
 import { sql } from "@/app/lib/db";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
 export default async function Page({
@@ -79,6 +80,25 @@ export default async function Page({
   });
 
   const totalPlayers = Number(session.total_players);
+  const headersList = await headers();
+  const host = (
+    headersList.get("x-forwarded-host") ??
+    headersList.get("host") ??
+    ""
+  )
+    .split(",")[0]
+    .trim();
+  const protocol = (
+    headersList.get("x-forwarded-proto") ??
+    (host.startsWith("localhost") || host.startsWith("127.0.0.1")
+      ? "http"
+      : "https")
+  )
+    .split(",")[0]
+    .trim();
+  const receiptUrl = host
+    ? `${protocol}://${host}/session/${session.id}`
+    : null;
   const totalCost = Number(session.total_cost);
   const paidPlayers = players.filter((player) => player.paid).length;
   const canEdit = user?.id === session.organizer_id;
@@ -215,6 +235,7 @@ export default async function Page({
               session.court_number == null ? null : Number(session.court_number)
             }
             courtTime={session.court_time ?? null}
+            receiptUrl={receiptUrl}
           />
         </div>
       </div>

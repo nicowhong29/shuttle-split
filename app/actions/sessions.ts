@@ -543,23 +543,28 @@ export async function updateSession(
   }
 }
 
-export async function markParticipantPaid(
+export async function setParticipantPaid(
   sessionId: string,
   participantId: string,
-): Promise<{ success: true } | { error: string }> {
+  hasPaid: boolean,
+): Promise<{ success: true; hasPaid: boolean } | { error: string }> {
   const user = await hexclaveServerApp.getUser();
   if (!user) {
     return { error: "Please sign in to update payment status." };
   }
 
-  if (!uuidPattern.test(sessionId) || !uuidPattern.test(participantId)) {
-    return { error: "The session or participant ID is invalid." };
+  if (
+    !uuidPattern.test(sessionId) ||
+    !uuidPattern.test(participantId) ||
+    typeof hasPaid !== "boolean"
+  ) {
+    return { error: "The session or participant details are invalid." };
   }
 
   try {
     const updatedParticipants = await sql`
       UPDATE session_participants AS participant
-      SET has_paid = true
+      SET has_paid = ${hasPaid}
       FROM sessions AS session
       WHERE participant.id = ${participantId}
         AND participant.session_id = session.id
@@ -574,9 +579,9 @@ export async function markParticipantPaid(
 
     revalidatePath(`/session/${sessionId}`);
     revalidatePath("/dashboard");
-    return { success: true };
+    return { success: true, hasPaid };
   } catch (error) {
-    console.error("Failed to mark participant as paid.", error);
+    console.error("Failed to update participant payment status.", error);
     return { error: "Could not update payment status. Please try again." };
   }
 }

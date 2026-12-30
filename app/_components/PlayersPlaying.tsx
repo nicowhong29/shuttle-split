@@ -1,6 +1,6 @@
 "use client";
 
-import { markParticipantPaid } from "@/app/actions/sessions";
+import { setParticipantPaid } from "@/app/actions/sessions";
 import { Circle, CircleCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -28,10 +28,15 @@ export default function PlayersPlaying({
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
 
-  const handleMarkPaid = () => {
+  const handleTogglePaid = () => {
     setError(null);
+    const nextPaid = !paid;
     startTransition(async () => {
-      const result = await markParticipantPaid(sessionId, participantId);
+      const result = await setParticipantPaid(
+        sessionId,
+        participantId,
+        nextPaid,
+      );
       if ("error" in result) {
         setError(result.error);
         return;
@@ -57,25 +62,35 @@ export default function PlayersPlaying({
           {canEdit ? (
             <button
               type="button"
-              className="flex items-center bg-pale-dark rounded-2xl py-1 px-2 transition-colors enabled:hover:bg-pale-light disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
-              onClick={handleMarkPaid}
-              disabled={paid || isPending}
+              className={`flex items-center rounded-2xl py-1.5 px-3 transition-colors disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer ${
+                paid
+                  ? "bg-primary/15 text-primary-dark enabled:hover:bg-primary/25"
+                  : "bg-pale-dark enabled:hover:bg-pale-light"
+              }`}
+              onClick={handleTogglePaid}
+              disabled={isPending}
+              aria-busy={isPending}
+              aria-pressed={paid}
+              aria-label={
+                paid ? `Mark ${name} as unpaid` : `Mark ${name} as paid`
+              }
+              title={paid ? "Click to mark unpaid" : "Click to mark paid"}
             >
               {paid ? (
-                <CircleCheck className="mr-1" size={20} />
+                <CircleCheck className="mr-1" size={20} aria-hidden="true" />
               ) : (
-                <Circle size={20} className="mr-1" />
+                <Circle size={20} className="mr-1" aria-hidden="true" />
               )}
               <span className="font-semibold text-sm">
-                {paid ? "Paid" : isPending ? "Saving..." : "Mark Paid"}
+                {isPending ? "Saving..." : paid ? "Paid" : "Mark Paid"}
               </span>
             </button>
           ) : (
-            <div className="flex items-center bg-pale-dark rounded-2xl py-1 px-2">
+            <div className="flex items-center bg-pale-dark rounded-2xl py-1.5 px-3">
               {paid ? (
-                <CircleCheck className="mr-1" size={20} />
+                <CircleCheck className="mr-1" size={20} aria-hidden="true" />
               ) : (
-                <Circle className="mr-1" size={20} />
+                <Circle className="mr-1" size={20} aria-hidden="true" />
               )}
               <span className="font-semibold text-sm">
                 {paid ? "Paid" : "Unpaid"}
