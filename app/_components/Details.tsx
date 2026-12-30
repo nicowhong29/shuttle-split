@@ -112,12 +112,14 @@ export default function Details({
             )}
           </div>
           <div className="flex w-full items-center justify-end gap-3 lg:w-auto">
-            <Link
-              href={`/session/${id}/edit`}
-              className="rounded-xl border border-pale-dark bg-white px-5 py-2.5 text-sm font-bold text-dark shadow-sm transition-colors hover:border-primary hover:text-primary-dark"
-            >
-              Edit
-            </Link>
+            {playersPaid !== totalPlayers && (
+              <Link
+                href={`/session/${id}/edit`}
+                className="rounded-xl border border-pale-dark bg-white px-5 py-2.5 text-sm font-bold text-dark shadow-sm transition-colors hover:border-primary hover:text-primary-dark"
+              >
+                Edit
+              </Link>
+            )}
             <Link
               href={`/session/${id}`}
               className="rounded-xl bg-primary-dark px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-primary"

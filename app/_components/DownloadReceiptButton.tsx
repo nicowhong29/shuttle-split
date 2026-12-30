@@ -20,6 +20,8 @@ export interface ReceiptData {
   shuttlesUsed: number;
   shuttleCost: number;
   totalPrice: number;
+  totalPlayers: number;
+  paidPlayers: number;
   perPersonPrice: number;
   players: ReceiptPlayer[];
 }
@@ -40,6 +42,8 @@ export function DownloadReceiptButton({
   shuttlesUsed,
   shuttleCost,
   totalPrice,
+  totalPlayers,
+  paidPlayers,
   perPersonPrice,
   players,
   mode = "download",
@@ -325,11 +329,9 @@ export function DownloadReceiptButton({
       }
     >
       <div
-        className={
-          mode === "print" ? "flex items-center gap-2" : "contents"
-        }
+        className={mode === "print" ? "flex items-center gap-2" : "contents"}
       >
-        {mode === "print" && (
+        {mode === "print" && totalPlayers !== totalPrice && (
           <Link
             href={`/session/${sessionId}/edit`}
             className="flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-pale-dark bg-white px-5 py-2.5 text-sm font-bold text-dark shadow-sm transition-colors hover:border-primary hover:text-primary-dark"

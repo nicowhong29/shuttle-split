@@ -23,6 +23,8 @@ export default function Whatsapp({
   shuttleType,
   shuttlesUsed,
   shuttleCost,
+  totalPlayers,
+  paidPlayers,
   totalPrice,
   perPersonPrice,
   players,
@@ -114,6 +116,8 @@ export default function Whatsapp({
           totalPrice={totalPrice}
           perPersonPrice={perPersonPrice}
           players={players}
+          totalPlayers={totalPlayers}
+          paidPlayers={paidPlayers}
         />
       </div>
       {copyStatus === "error" && (

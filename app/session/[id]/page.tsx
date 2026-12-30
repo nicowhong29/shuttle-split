@@ -94,6 +94,8 @@ export default async function Page({
     shuttlesUsed: Number(session.shuttles_used),
     shuttleCost: Number(session.shuttle_cost),
     totalPrice: totalCost,
+    paidPlayers: paidPlayers,
+    totalPlayers: totalPlayers,
     perPersonPrice: Number(splitCharge),
     players: players.map((player) => ({
       name: player.name,
@@ -122,7 +124,9 @@ export default async function Page({
       <div className="grid grid-cols-12 gap-6 last:gap-3">
         <div className="col-span-12 rounded-2xl border border-pale-dark bg-white px-5 py-6 shadow-sm md:px-6 xl:col-span-5">
           <div className="mb-4 flex flex-wrap justify-between gap-2">
-            <span className="min-w-0 font-bold break-words">{session.venue_name}</span>
+            <span className="min-w-0 font-bold break-words">
+              {session.venue_name}
+            </span>
             <span className="flex items-center rounded-xl bg-gray-100 px-2 text-xs">
               {session.session_date}
             </span>
